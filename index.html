@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPU-SCORE | Hệ thống quản lý điểm sinh viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #e6edf3;
+      --bg-lower: #dfe7ef;
+      --bg-card: #d6e1eb;
+      --bg-pill: #b8c9d9;
+      --text-primary: #45525f;
+      --text-body: #394652;
+      --text-muted: #687786;
+      --border-dashed: #9fb1c1;
+      --code-bg: #24303b;
+      --code-text: #e6edf3;
+      --radius-card: 16px;
+      --shadow-card: 0 6px 20px rgba(69, 82, 95, 0.06);
+      --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, var(--bg-page) 100%);
+      overflow: hidden;
+      padding: 80px 24px 70px;
+    }
+
+    .hero-grid {
+      position: absolute;
+      left: -20%;
+      width: 140%;
+      height: 55%;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(130, 150, 168, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(130, 150, 168, 0.28) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+
+    .hero-grid--top {
+      top: -12%;
+      transform: perspective(480px) rotateX(-58deg) rotateZ(-8deg);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, transparent 90%);
+    }
+
+    .hero-grid--bottom {
+      bottom: -16%;
+      transform: perspective(480px) rotateX(58deg) rotateZ(8deg);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 10%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 10%, transparent 90%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.8rem, 1.8vw, 1rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(3rem, 9.5vw, 5.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .github-link:hover {
+      background-color: rgba(69, 82, 95, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .github-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .github-dot {
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+
+    /* ================= SECTION HEADINGS & DIVIDER ================= */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 44px;
+    }
+
+    .dashed-divider {
+      border: none;
+      border-top: 2px dashed var(--border-dashed);
+      width: 100%;
+      opacity: 0.75;
+    }
+
+    /* ================= TEAM SECTION ================= */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform var(--transition);
+    }
+
+    .member-card--leader {
+      margin-top: 52px;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .avatar-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #cbd8e4;
+      border: 3px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 24px rgba(69, 82, 95, 0.14);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .member-role {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ================= CORE TECHNOLOGY SECTION ================= */
+    .tech-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .tech-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .tech-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(69, 82, 95, 0.12);
+    }
+
+    .tech-card--1 {
+      align-self: flex-start;
+      width: 56%;
+    }
+
+    .tech-card--2 {
+      align-self: flex-end;
+      width: 58%;
+      text-align: right;
+    }
+
+    .tech-card--3 {
+      align-self: center;
+      width: 86%;
+    }
+
+    .tech-card--4 {
+      align-self: flex-start;
+      margin-left: 10%;
+      width: 66%;
+    }
+
+    .tech-card--5 {
+      align-self: flex-end;
+      width: 76%;
+      text-align: right;
+    }
+
+    .tech-card--6 {
+      align-self: flex-start;
+      width: 72%;
+    }
+
+    .tech-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tech-card--2 .tech-header,
+    .tech-card--5 .tech-header {
+      justify-content: flex-end;
+    }
+
+    .tech-num {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .tech-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tech-desc {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .code-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82em;
+      font-weight: 600;
+      background-color: var(--bg-pill);
+      color: #273440;
+      padding: 1px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .code-tag:hover {
+      background-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    /* ================= CHALLENGES & SOLUTIONS ================= */
+    .cs-cases {
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .cs-case-block {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+
+    .cs-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      z-index: 2;
+      transition: transform var(--transition);
+    }
+
+    .cs-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .cs-card--challenge {
+      align-self: flex-start;
+      width: 72%;
+    }
+
+    .cs-card--solution {
+      align-self: flex-end;
+      width: 70%;
+    }
+
+    .cs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .cs-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+    }
+
+    .cs-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    .cs-result-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-dashed);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .cs-result-box strong {
+      font-weight: 700;
+    }
+
+    .cs-arrow {
+      position: absolute;
+      top: 56px;
+      right: 7%;
+      width: 150px;
+      height: 150px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ================= DEMO VIDEO SECTION ================= */
+    .video-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(69, 82, 95, 0.12);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #1c2630;
+    }
+
+    .video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= TECHNICAL Q&A SECTION ================= */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .qa-item {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .qa-item:hover {
+      box-shadow: 0 12px 28px rgba(69, 82, 95, 0.11);
+    }
+
+    .qa-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: "Be Vietnam Pro", sans-serif;
+    }
+
+    .qa-trigger-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .qa-num {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      background-color: var(--bg-pill);
+      padding: 3px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .qa-question {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .qa-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(69, 82, 95, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background-color 0.25s ease;
+    }
+
+    .qa-item.is-open .qa-chevron {
+      transform: rotate(180deg);
+      background-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .qa-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .qa-item.is-open .qa-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .qa-panel-inner {
+      overflow: hidden;
+    }
+
+    .qa-body {
+      padding: 0 24px 24px;
+      border-top: 1px dashed var(--border-dashed);
+      padding-top: 18px;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Code Block inside Q&A */
+    .code-window {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 4px 0;
+      box-shadow: 0 8px 20px rgba(27, 36, 45, 0.16);
+    }
+
+    .code-window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: #9fb1c1;
+    }
+
+    .copy-code-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #e6edf3;
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-code-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .code-window pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: #e6edf3;
+    }
+
+    .kw { color: #7cc4fa; font-weight: 600; }
+    .fn { color: #9ee09e; }
+    .num { color: #f6b26b; }
+    .cm { color: #8c9ba8; font-style: italic; }
+
+    /* Comparison mini grid for Q4 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .compare-box {
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(159, 177, 193, 0.5);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .compare-box strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+    }
+
+    /* Formula callout for Q5 */
+    .formula-box {
+      background-color: rgba(255, 255, 255, 0.6);
+      border-left: 4px solid var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ================= MINIMAL FOOTER ================= */
+    .site-footer {
+      padding: 36px 24px 48px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ================= SCROLL REVEAL & TOAST ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 720px) {
+      .hero {
+        min-height: 340px;
+        padding: 64px 16px 50px;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .member-card--leader {
+        margin-top: 0;
+        order: -1;
+      }
+
+      .tech-card--1,
+      .tech-card--2,
+      .tech-card--3,
+      .tech-card--4,
+      .tech-card--5,
+      .tech-card--6,
+      .cs-card--challenge,
+      .cs-card--solution {
+        width: 100%;
+        margin-left: 0;
+        align-self: stretch;
+        text-align: left;
+      }
+
+      .tech-card--2 .tech-header,
+      .tech-card--5 .tech-header {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+      }
+
+      .cs-arrow {
+        display: none;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-grid hero-grid--top" aria-hidden="true"></div>
+    <div class="hero-grid hero-grid--bottom" aria-hidden="true"></div>
+
+    <div class="hero-content reveal">
+      <p class="hero-subtitle">Hệ thống quản lý điểm sinh viên</p>
+      <h1 class="hero-title">HPU-SCORE</h1>
+      <div class="hero-meta">
+        <span>Đồ án nhóm 1</span>
+        <a
+          class="github-link"
+          href="https://github.com/Duxgfun/hpu-score"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mở kho lưu trữ GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.1 24 17.6 24 12.3 24 5.67 18.63 0.3 12 0.3z"
+            />
+          </svg>
+          <span>github</span>
+          <span class="github-dot">•</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= TEAM ================= -->
+    <section class="section" id="team">
+      <div class="container">
+        <h2 class="section-title reveal">TEAM</h2>
+
+        <div class="team-grid">
+          <article class="member-card reveal">
+            <div class="avatar-ring">
+              <img src="assets/nhan.png" alt="Trịnh Trọng Nhân" />
+            </div>
+            <h3 class="member-name">Trịnh Trọng Nhân</h3>
+          </article>
+
+          <article class="member-card member-card--leader reveal">
+            <div class="avatar-ring">
+              <img src="assets/duxg.png" alt="Doãn Trí Dũng" />
+            </div>
+            <h3 class="member-name">Doãn Trí Dũng</h3>
+            <p class="member-role">Project Leader</p>
+          </article>
+
+          <article class="member-card reveal">
+            <div class="avatar-ring">
+              <img src="assets/duong.png" alt="Nguyễn Đình Hoàng Dương" />
+            </div>
+            <h3 class="member-name">Nguyễn Đình<br />Hoàng Dương</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="dashed-divider" />
+
+    <!-- ================= CORE TECHNOLOGY ================= -->
+    <section class="section" id="core-technology">
+      <div class="container">
+        <h2 class="section-title reveal">CORE TECHNOLOGY</h2>
+
+        <div class="tech-stack">
+          <article class="tech-card tech-card--1 reveal">
+            <div class="tech-header">
+              <span class="tech-num">01</span>
+              <h3 class="tech-title">Cấu trúc dữ liệu</h3>
+            </div>
+            <p class="tech-desc">
+              Tổ chức bộ nhớ Stack tĩnh cực kỳ an toàn với mảng
+              <code class="code-tag">Student ds[100]</code>.
+            </p>
+          </article>
+
+          <article class="tech-card tech-card--2 reveal">
+            <div class="tech-header">
+              <h3 class="tech-title">Kỹ thuật con trỏ <code class="code-tag">int *n</code></h3>
+              <span class="tech-num">02</span>
+            </div>
+            <p class="tech-desc">
+              Hàm nhập và xóa nhận tham số địa chỉ <code class="code-tag">int *n</code>.
+              Sử dụng toán tử giải tham chiếu <code class="code-tag">(*n)++</code> và
+              <code class="code-tag">(*n)--</code> để trực tiếp cập nhật số lượng sinh viên
+              về hàm <code class="code-tag">main()</code>.
+            </p>
+          </article>
+
+          <article class="tech-card tech-card--3 reveal">
+            <div class="tech-header">
+              <span class="tech-num">03</span>
+              <h3 class="tech-title">
+                Hàm <code class="code-tag">nhapDiemHopLe</code> &amp; Chống trôi
+                <code class="code-tag">lệnh</code>
+              </h3>
+            </div>
+            <p class="tech-desc">
+              Vòng lặp do - while kiểm tra giá trị trả về của scanf và chặn số ngoài
+              khoảng [0.0, 10.0]. Hàm xoaBoDem() dọn sạch ký tự thừa chống trôi lệnh.
+            </p>
+          </article>
+
+          <article class="tech-card tech-card--4 reveal">
+            <div class="tech-header">
+              <span class="tech-num">04</span>
+              <h3 class="tech-title">
+                Con trỏ cấu trúc <code class="code-tag">Student *sv</code>
+              </h3>
+            </div>
+            <p class="tech-desc">
+              Trong hàm <code class="code-tag">nhapThongTin(Student *sv)</code>, toán tử mũi tên
+              <code class="code-tag">-&gt;</code> cho phép thao tác trực tiếp trên ô nhớ của phần tử mà không phải tốn chi phí
+              sao chép toàn bộ cấu trúc.
+            </p>
+          </article>
+
+          <article class="tech-card tech-card--5 reveal">
+            <div class="tech-header">
+              <h3 class="tech-title">Xóa phần tử mảng &amp; Dịch chuyển</h3>
+              <span class="tech-num">05</span>
+            </div>
+            <p class="tech-desc">
+              Duyệt vòng lặp
+              <code class="code-tag">for (int i = pos; i &lt; n - 1; i++) ds[i] = ds[i+1]</code>
+              để dồn các phần tử phía sau sang trái 1 vị trí, bảo toàn tính liên tục của mảng.
+            </p>
+          </article>
+
+          <article class="tech-card tech-card--6 reveal">
+            <div class="tech-header">
+              <span class="tech-num">06</span>
+              <h3 class="tech-title">Sắp xếp Interchange Sort O(n²)</h3>
+            </div>
+            <p class="tech-desc">
+              Hai vòng lặp lồng nhau duyệt so sánh và hoán vị trực tiếp. Với 40 sinh viên
+              của Cô Lan, số lần so sánh tối đa là chính xác 780 lần theo công thức
+              <code class="code-tag">n*(n-1)/2</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="dashed-divider" />
+
+    <!-- ================= CHALLENGES & SOLUTIONS ================= -->
+    <section class="section" id="challenges-solutions">
+      <div class="container">
+        <h2 class="section-title reveal">CHALLENGES &amp; SOLUTIONS</h2>
+
+        <div class="cs-cases">
+          <!-- CASE 1 -->
+          <div class="cs-case-block reveal">
+            <article class="cs-card cs-card--challenge">
+              <div class="cs-badge"><span class="cs-badge-dot"></span>01 · Xử lý I/O &amp; Bộ đệm bàn phím</div>
+              <ul class="cs-list">
+                <li>
+                  Ký tự xuống dòng <code class="code-tag">
+</code> đọng lại trong
+                  <code class="code-tag">stdin</code> sau khi nhập điểm khiến
+                  <code class="code-tag">fgets</code> đọc chuỗi họ tên bị trôi (bỏ qua bước nhập).
+                </li>
+                <li>
+                  Người dùng vô tình nhập chữ cái vào ô điểm số làm
+                  <code class="code-tag">scanf</code> thất bại liên tục, dẫn đến vòng lặp vô tận.
+                </li>
+              </ul>
+            </article>
+
+            <svg class="cs-arrow" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path
+                d="M 10 22 C 62 12, 108 52, 82 88 C 66 110, 44 92, 60 72 C 78 50, 128 76, 134 148"
+                stroke="#556473"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-dasharray="6 6"
+              />
+              <path
+                d="M 122 138 L 134 152 L 146 138"
+                stroke="#556473"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <article class="cs-card cs-card--solution">
+              <div class="cs-badge"><span class="cs-badge-dot"></span>Giải pháp kỹ thuật</div>
+              <ul class="cs-list">
+                <li>
+                  Hiện thực hàm <code class="code-tag">xoaBoDem()</code> chuẩn trong C:
+                  <code class="code-tag">while ((c = getchar()) != '
+' &amp;&amp; c != EOF);</code>
+                </li>
+                <li>
+                  Kiểm tra giá trị trả về của <code class="code-tag">scanf</code> (<code class="code-tag">res == 1</code>)
+                  và kiểm tra điều kiện kết thúc luồng <code class="code-tag">feof(stdin)</code>.
+                </li>
+              </ul>
+              <p class="cs-result-box">
+                <strong>Kết quả:</strong> Quá trình nhập liệu trơn tru 100%, không bao giờ bị đứng máy hay trôi form.
+              </p>
+            </article>
+          </div>
+
+          <!-- CASE 2 -->
+          <div class="cs-case-block reveal">
+            <article class="cs-card cs-card--challenge">
+              <div class="cs-badge"><span class="cs-badge-dot"></span>02 · Bảng mã Tiếng Việt &amp; Tệp Excel</div>
+              <ul class="cs-list">
+                <li>
+                  <strong>Trên Console:</strong> Ký tự có dấu (như "Nguyễn Văn An") chiếm 2–3 byte trong bộ nhớ UTF-8,
+                  khiến <code class="code-tag">printf</code> căn lề sai, làm khung bảng vỡ nát.
+                </li>
+                <li>
+                  <strong>Trên Excel:</strong> Lưu file <code class="code-tag">.csv</code> chuẩn UTF-8 mở trên Notepad đọc được,
+                  nhưng mở trên Microsoft Excel bị lỗi font/loạn ký tự (mojibake).
+                </li>
+              </ul>
+            </article>
+
+            <svg class="cs-arrow" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path
+                d="M 10 22 C 62 12, 108 52, 82 88 C 66 110, 44 92, 60 72 C 78 50, 128 76, 134 148"
+                stroke="#556473"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-dasharray="6 6"
+              />
+              <path
+                d="M 122 138 L 134 152 L 146 138"
+                stroke="#556473"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <article class="cs-card cs-card--solution">
+              <div class="cs-badge"><span class="cs-badge-dot"></span>Giải pháp kỹ thuật</div>
+              <ul class="cs-list">
+                <li>
+                  <strong>Định dạng bảng:</strong> Viết thuật toán đo độ rộng hiển thị mắt người nhìn thấy
+                  <code class="code-tag">chieuDaiHienThi()</code> để bù khoảng trắng thủ công.
+                </li>
+                <li>
+                  <strong>Tương thích Excel:</strong> Thêm 3 byte UTF-8 BOM (<code class="code-tag">ï»¿</code>)
+                  vào đầu tệp CSV trước khi ghi dữ liệu.
+                </li>
+              </ul>
+              <p class="cs-result-box">
+                <strong>Kết quả:</strong> Khung bảng Console thẳng hàng tuyệt đối (pixel-perfect); tệp
+                <code class="code-tag">sinhvien.csv</code> mở trực tiếp bằng Excel tiếng Việt sắc nét.
+              </p>
+            </article>
+          </div>
+
+          <!-- CASE 3 -->
+          <div class="cs-case-block reveal">
+            <article class="cs-card cs-card--challenge">
+              <div class="cs-badge"><span class="cs-badge-dot"></span>03 · Giao diện Win32 GUI &amp; Toàn vẹn dữ liệu</div>
+              <ul class="cs-list">
+                <li>
+                  C chuẩn không có GUI sẵn; nếu dùng framework ngoài (Qt, GTK) thì bộ cài đặt nặng hàng trăm MB,
+                  khó đem nộp cho giảng viên.
+                </li>
+                <li>
+                  Bảng dữ liệu hay bị nhấp nháy (flickering) khi cập nhật danh sách; người dùng có thói quen gõ dấu phẩy
+                  <code class="code-tag">,</code> (ví dụ <code class="code-tag">8,5</code>) thay vì dấu chấm
+                  <code class="code-tag">.</code> (<code class="code-tag">8.5</code>).
+                </li>
+              </ul>
+            </article>
+
+            <svg class="cs-arrow" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path
+                d="M 10 22 C 62 12, 108 52, 82 88 C 66 110, 44 92, 60 72 C 78 50, 128 76, 134 148"
+                stroke="#556473"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-dasharray="6 6"
+              />
+              <path
+                d="M 122 138 L 134 152 L 146 138"
+                stroke="#556473"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <article class="cs-card cs-card--solution">
+              <div class="cs-badge"><span class="cs-badge-dot"></span>Giải pháp kỹ thuật</div>
+              <ul class="cs-list">
+                <li>
+                  Sử dụng <strong>Win32 API</strong> thuần (<code class="code-tag">windows.h</code>,
+                  <code class="code-tag">commctrl.h</code>), chạy trực tiếp trên Windows không cần cài bất kỳ thư viện nào.
+                </li>
+                <li>
+                  Bật chế độ <code class="code-tag">LVS_EX_DOUBLEBUFFER</code> (chống rung lắc hiển thị) và hỗ trợ phím Tab
+                  (<code class="code-tag">IsDialogMessageW</code>).
+                </li>
+                <li>
+                  Viết hàm <code class="code-tag">ParseDiemW</code> tự động chuyển đổi cả <code class="code-tag">.</code> và
+                  <code class="code-tag">,</code>, bẫy lỗi <code class="code-tag">NaN</code>, <code class="code-tag">Inf</code>
+                  và kiểm tra trùng mã SV theo thời gian thực.
+                </li>
+              </ul>
+              <p class="cs-result-box">
+                <strong>Kết quả:</strong> File <code class="code-tag">gui.exe</code> chạy mượt mà, RAM chỉ ~4.8 MB, khởi động tức thì.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="dashed-divider" />
+
+    <!-- ================= DEMO VIDEO ================= -->
+    <section class="section" id="demo-video">
+      <div class="container">
+        <h2 class="section-title reveal">DEMO VIDEO</h2>
+
+        <div class="video-card reveal">
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/video.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ phát thẻ video HTML5.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="dashed-divider" />
+
+    <!-- ================= TECHNICAL Q&A ================= -->
+    <section class="section" id="technical-qa">
+      <div class="container">
+        <h2 class="section-title reveal">TECHNICAL Q&amp;A</h2>
+
+        <div class="qa-list" id="qaList">
+          <!-- Q1 -->
+          <article class="qa-item is-open reveal">
+            <button class="qa-trigger" type="button" aria-expanded="true">
+              <span class="qa-trigger-left">
+                <span class="qa-num">Q01</span>
+                <span class="qa-question">Vì sao hàm nhập danh sách nhận <code class="code-tag">int *n</code> thay vì <code class="code-tag">int n</code>?</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-panel">
+              <div class="qa-panel-inner">
+                <div class="qa-body">
+                  <p>
+                    Trong C, đối số kiểu <code class="code-tag">int n</code> được truyền theo giá trị: hàm chỉ nhận một bản sao.
+                    Nếu hàm tăng <code class="code-tag">n</code>, biến đếm ở nơi gọi không đổi. Truyền <code class="code-tag">int *n</code>
+                    nghĩa là truyền địa chỉ biến đếm; hàm dùng <code class="code-tag">(*n)++</code> để cập nhật trực tiếp giá trị ở nơi gọi.
+                  </p>
+                  <div class="code-window">
+                    <div class="code-window-bar">
+                      <span>C · Truyền tham chiếu qua con trỏ</span>
+                      <button class="copy-code-btn" type="button">Sao chép</button>
+                    </div>
+                    <pre><code><span class="kw">void</span> <span class="fn">themSinhVien</span>(SinhVienGUI ds[], <span class="kw">int</span> *n, SinhVienGUI svMoi) {
+    <span class="kw">if</span> (*n &lt; MAX) {
+        ds[*n] = svMoi;
+        (*n)++;
+    }
+}</code></pre>
+                  </div>
+                  <p>
+                    <code class="code-tag">int *n</code> không phải cách duy nhất có thể thiết kế hàm, nhưng cần truyền con trỏ nếu muốn hàm thay đổi biến đếm của bên gọi qua tham số.
+                    Riêng <code class="code-tag">hpu.c</code> hiện tại không có hàm nhập danh sách nhận <code class="code-tag">int *n</code>;
+                    chương trình dùng biến toàn cục <code class="code-tag">g_n</code>, và <code class="code-tag">XuLyThemSinhVien</code> tăng biến đó bằng <code class="code-tag">g_n++</code>.
+                    Nếu đổi một hàm dùng tham số con trỏ thành <code class="code-tag">int n</code> mà vẫn chỉ tăng <code class="code-tag">n</code> bên trong hàm, số lượng ở bên gọi sẽ không được cập nhật.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Q2 -->
+          <article class="qa-item reveal">
+            <button class="qa-trigger" type="button" aria-expanded="false">
+              <span class="qa-trigger-left">
+                <span class="qa-num">Q02</span>
+                <span class="qa-question">Nhập điểm <code class="code-tag">11</code> hoặc <code class="code-tag">-2</code> thì chương trình xử lý thế nào?</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-panel">
+              <div class="qa-panel-inner">
+                <div class="qa-body">
+                  <p>
+                    Điểm hợp lệ phải nằm trong khoảng từ <strong>0 đến 10</strong>. Trong hàm <code class="code-tag">ParseDiemW</code>,
+                    điều kiện sau sẽ từ chối ngay giá trị không hữu hạn hoặc nằm ngoài khoảng cho phép:
+                  </p>
+                  <div class="code-window">
+                    <div class="code-window-bar">
+                      <span>C · Kiểm tra miền giá trị trong ParseDiemW</span>
+                      <button class="copy-code-btn" type="button">Sao chép</button>
+                    </div>
+                    <pre><code><span class="kw">if</span> (!<span class="fn">isfinite</span>(val) || val &lt; <span class="num">0.0f</span> || val &gt; <span class="num">10.0f</span>) {
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+                  </div>
+                  <p>
+                    Vì vậy, <code class="code-tag">11</code> bị từ chối bởi điều kiện <code class="code-tag">val &gt; 10.0f</code>,
+                    còn <code class="code-tag">-2</code> bị từ chối bởi điều kiện <code class="code-tag">val &lt; 0.0f</code>.
+                    Khi thêm hoặc cập nhật trên giao diện, hàm gọi <code class="code-tag">ParseDiemW</code>; nếu trả về <code class="code-tag">0</code>,
+                    chương trình báo điểm không hợp lệ và dừng thao tác đó. Khi nạp CSV, <code class="code-tag">DocFileGUI</code> cũng chuyển các cột điểm sang chuỗi rộng rồi gọi <code class="code-tag">ParseDiemW</code>, loại bỏ bản ghi sai định dạng hoặc ngoài khoảng 0–10.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Q3 -->
+          <article class="qa-item reveal">
+            <button class="qa-trigger" type="button" aria-expanded="false">
+              <span class="qa-trigger-left">
+                <span class="qa-num">Q03</span>
+                <span class="qa-question">Xóa sinh viên ở giữa mảng: các phần tử dịch chuyển thế nào, <code class="code-tag">n</code> thay đổi ra sao?</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-panel">
+              <div class="qa-panel-inner">
+                <div class="qa-body">
+                  <p>
+                    Trong <code class="code-tag">XuLyXoaSinhVien</code>, sau khi người dùng xác nhận xóa, vòng lặp chép lần lượt mỗi sinh viên phía sau lùi về trước một ô:
+                  </p>
+                  <div class="code-window">
+                    <div class="code-window-bar">
+                      <span>C · Dồn mảng sau khi xóa phần tử tại viTri</span>
+                      <button class="copy-code-btn" type="button">Sao chép</button>
+                    </div>
+                    <pre><code><span class="kw">for</span> (<span class="kw">int</span> i = viTri; i &lt; g_n - <span class="num">1</span>; i++) {
+    g_ds[i] = g_ds[i + <span class="num">1</span>];
+}
+g_n--;</code></pre>
+                  </div>
+                  <p>
+                    Phần tử ở <code class="code-tag">viTri + 1</code> được chép vào <code class="code-tag">viTri</code>, phần tử ở
+                    <code class="code-tag">viTri + 2</code> được chép vào <code class="code-tag">viTri + 1</code>, tiếp tục đến phần tử cuối.
+                    Sau đó <code class="code-tag">g_n--</code> giảm số lượng sinh viên hợp lệ đi <strong>1</strong>. Ô cuối có thể vẫn chứa bản sao cũ,
+                    nhưng nằm ngoài phạm vi danh sách vì chỉ số hợp lệ kết thúc ở <code class="code-tag">g_n - 1</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Q4 -->
+          <article class="qa-item reveal">
+            <button class="qa-trigger" type="button" aria-expanded="false">
+              <span class="qa-trigger-left">
+                <span class="qa-num">Q04</span>
+                <span class="qa-question">Khác nhau giữa <code class="code-tag">sv.diemTK</code> và <code class="code-tag">sv-&gt;diemTK</code>?</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-panel">
+              <div class="qa-panel-inner">
+                <div class="qa-body">
+                  <div class="compare-grid">
+                    <div class="compare-box">
+                      <strong>sv.diemTK (Toán tử chấm .)</strong>
+                      Dùng khi truy cập thành viên từ một <em>biến cấu trúc</em> trực tiếp. Trong <code class="code-tag">hpu.c</code>,
+                      <code class="code-tag">g_ds[i]</code> là phần tử cấu trúc trong mảng nên dùng <code class="code-tag">g_ds[i].diemTK</code>.
+                    </div>
+                    <div class="compare-box">
+                      <strong>sv-&gt;diemTK (Toán tử mũi tên -&gt;)</strong>
+                      Dùng khi biến là <em>con trỏ đến cấu trúc</em>, tương đương <code class="code-tag">(*sv).diemTK</code>.
+                      Trong <code class="code-tag">TinhDiemGUI(SinhVienGUI *sv)</code>, <code class="code-tag">sv</code> là con trỏ nên dùng <code class="code-tag">sv-&gt;diemTK</code>.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Q5 -->
+          <article class="qa-item reveal">
+            <button class="qa-trigger" type="button" aria-expanded="false">
+              <span class="qa-trigger-left">
+                <span class="qa-num">Q05</span>
+                <span class="qa-question">Nhóm dùng thuật toán sắp xếp nào? Số lần so sánh tối đa là bao nhiêu?</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-panel">
+              <div class="qa-panel-inner">
+                <div class="qa-body">
+                  <p>
+                    Hàm <code class="code-tag">XuLySapXepGiamDan</code> sắp xếp giảm dần theo điểm tổng kết. Hai vòng lặp xét lần lượt các cặp vị trí
+                    <code class="code-tag">i</code>, <code class="code-tag">j</code>; khi điểm ở <code class="code-tag">j</code> lớn hơn điểm ở <code class="code-tag">i</code>, chương trình đổi chỗ ngay:
+                  </p>
+                  <div class="code-window">
+                    <div class="code-window-bar">
+                      <span>C · Interchange Sort giảm dần theo diemTK</span>
+                      <button class="copy-code-btn" type="button">Sao chép</button>
+                    </div>
+                    <pre><code><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; g_n - <span class="num">1</span>; i++) {
+    <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="num">1</span>; j &lt; g_n; j++) {
+        <span class="kw">if</span> (g_ds[i].diemTK &lt; g_ds[j].diemTK) {
+            SinhVienGUI temp = g_ds[i];
+            g_ds[i] = g_ds[j];
+            g_ds[j] = temp;
+        }
+    }
+}</code></pre>
+                  </div>
+                  <p>
+                    Đây là thuật toán <strong>sắp xếp đổi chỗ trực tiếp (Interchange / Exchange Sort)</strong>, gần với sắp xếp chọn nhưng hoán đổi ngay mỗi khi gặp cặp chưa đúng thứ tự.
+                    Với <code class="code-tag">n &gt;= 2</code> sinh viên, số lần so sánh điểm luôn là:
+                  </p>
+                  <div class="formula-box">
+                    (n - 1) + (n - 2) + ... + 1 = n(n - 1) / 2
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    HPU-SCORE &bull; Đồ án Nhóm 1 &bull; Hệ thống quản lý điểm sinh viên
+  </footer>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1. Hiệu ứng hiện dần khi cuộn trang (Scroll Reveal)
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 2. Toast thông báo sao chép
+    const toast = document.getElementById("copyToast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // 3. Click vào các thẻ code inline để sao chép nhanh
+    document.querySelectorAll(".code-tag").forEach((tag) => {
+      tag.title = "Nhấn để sao chép";
+      tag.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const text = tag.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Đã sao chép: ${text}`);
+        } catch {
+          showToast(`Mã: ${text}`);
+        }
+      });
+    });
+
+    // 4. Nút sao chép khối code C trong Q&A
+    document.querySelectorAll(".copy-code-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pre = btn.closest(".code-window").querySelector("pre");
+        const codeText = pre.innerText;
+        try {
+          await navigator.clipboard.writeText(codeText);
+          btn.textContent = "Đã chép!";
+          showToast("Đã sao chép đoạn mã C");
+          setTimeout(() => (btn.textContent = "Sao chép"), 1600);
+        } catch {
+          showToast("Không thể sao chép tự động");
+        }
+      });
+    });
+
+    // 5. Accordion đóng/mở từng câu hỏi Q&A
+    document.querySelectorAll(".qa-item").forEach((item) => {
+      const trigger = item.querySelector(".qa-trigger");
+      trigger.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+        item.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // 6. Hiệu ứng Parallax nhẹ cho lưới 3D phần Hero
+    const heroGrids = document.querySelectorAll(".hero-grid");
+    window.addEventListener(
+      "scroll",
+      () => {
+        const offset = Math.min(window.scrollY * 0.12, 40);
+        if (heroGrids[0]) {
+          heroGrids[0].style.transform = `perspective(480px) rotateX(-58deg) rotateZ(-8deg) translateY(${offset}px)`;
+        }
+        if (heroGrids[1]) {
+          heroGrids[1].style.transform = `perspective(480px) rotateX(58deg) rotateZ(8deg) translateY(${-offset}px)`;
+        }
+      },
+      { passive: true }
+    );
+  </script>
+</body>
+</html>
